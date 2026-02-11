@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Formu | Patik Woman</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .order-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .order-form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .order-form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+        }
+        .order-form-group input,
+        .order-form-group textarea,
+        select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .order-summary-box {
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ffe0e6;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Patik <span>Woman</span></div>
+    <a href="index.html" style="text-decoration:none;">← Geri Dön</a>
+</nav>
+
+<div class="order-container">
+    <h2 class="section-title">Sipariş Bilgileri</h2>
+
+    <!-- ÖZET -->
+    <div class="order-summary-box">
+        <h3>Sipariş Özeti</h3>
+        <div id="order-items-list"></div>
+
+        <p><strong>Kargo:</strong> 69 TL</p>
+        <hr>
+        <strong>Genel Toplam: <span id="order-total">0</span> TL</strong>
+    </div>
+
+    <!-- FORM -->
+    <form id="final-order-form">
+        <div class="order-form-group">
+            <label>Adınız Soyadınız</label>
+            <input type="text" id="cust-name" required>
+        </div>
+
+        <div class="order-form-group">
+            <label>Teslimat Adresi</label>
+            <textarea id="cust-address" rows="3" required></textarea>
+        </div>
+
+        <div class="order-form-group">
+            <label>Ödeme Yöntemi</label>
+            <select id="pay-method">
+                <option>Havale / EFT</option>
+                <option>Kapıda Ödeme</option>
+            </select>
+        </div>
+
+        <button type="submit" class="checkout-btn" style="width:100%;">
+            Siparişi WhatsApp’tan Gönder
+        </button>
+    </form>
+</div>
+
+<script>
+const SHIPPING_FEE = 69;
+const cart = JSON.parse(localStorage.getItem("patikCart")) || [];
+
+const listEl = document.getElementById("order-items-list");
+const totalEl = document.getElementById("order-total");
+
+let finalTotal = 0;
+
+// SİPARİŞİ GÖSTER
+function renderOrder() {
+    if (cart.length === 0) {
+        listEl.innerHTML = "<p>Sepetiniz boş.</p>";
+        return;
+    }
+
+    let subtotal = 0;
+    listEl.innerHTML = "";
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        listEl.innerHTML += `
+            <div class="order-item">
+                <span>${item.title} x${item.quantity}</span>
+                <span>${itemTotal} TL</span>
+            </div>
+        `;
+    });
+
+    finalTotal = subtotal + SHIPPING_FEE;
+    totalEl.innerText = finalTotal;
+}
+
+// WHATSAPP GÖNDER
+document.getElementById("final-order-form").addEventListener("submit", e => {
+    e.preventDefault();
+
+   const name = document.getElementById("cust-name").value;
+const address = document.getElementById("cust-address").value;
+
+    const payment = document.getElementById("pay-method").value;
+
+    let msg = `🌸 *PATİK WOMAN SİPARİŞ* 🌸\n\n`;
+    msg += `👤 *Ad:* ${name}\n`;
+    msg += `📍 *Adres:* ${address}\n`;
+    msg += `💳 *Ödeme:* ${payment}\n\n`;
+    msg += `🧶 *Ürünler:*\n`;
+
+    cart.forEach((item, i) => {
+        msg += `${i+1}. ${item.title} x${item.quantity} → ${item.price * item.quantity} TL\n`;
+    });
+
+    msg += `\n🚚 Kargo: ${SHIPPING_FEE} TL`;
+    msg += `\n💰 *TOPLAM:* ${finalTotal} TL`;
+
+    const wa = `https://wa.me/905436950350?text=${encodeURIComponent(msg)}`;
+
+    localStorage.removeItem("patikCart");
+    window.location.href = wa;
+});
+
+renderOrder();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* --- 1. Genel Değişkenler ve Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --ana-pembe: #ff85a2;
+    --koyu-pembe: #f25c7e;
+    --arka-plan: #fff5f7;
+    --beyaz: #ffffff;
+    --golge: rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--arka-plan);
+    overflow-x: hidden;
+}
+
+/* --- 2. Navigasyon --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: var(--beyaz);
+    box-shadow: 0 2px 10px var(--golge);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--koyu-pembe);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li { margin-left: 25px; }
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--ana-pembe); }
+
+/* --- 3. Sepet İkonu ve Panel --- */
+.cart-icon {
+    font-size: 24px;
+    cursor: pointer;
+    position: relative;
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--koyu-pembe);
+    color: var(--beyaz);
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--beyaz);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transition: 0.4s;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.cart-items {
+    margin: 20px 0;
+    max-height: 70%;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 5px;
+}
+
+/* --- 4. Kahraman (Hero) Bölümü --- */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), 
+                url('images/ipler.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* --- 5. Ürün Kartları ve Grid --- */
+.products { padding: 50px 8%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: var(--beyaz);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px var(--golge);
+}
+
+.product-img {
+    height: 200px;
+    background: #ffeef2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: var(--koyu-pembe);
+}
+
+.price {
+    font-weight: bold;
+    color: var(--koyu-pembe);
+    margin: 10px 0;
+}
+
+/* --- 6. Butonlar --- */
+.btn, .checkout-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--koyu-pembe);
+    color: var(--beyaz);
+    text-decoration: none;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--ana-pembe);
+    background: none;
+    color: var(--ana-pembe);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.add-to-cart-btn:hover {
+    background: var(--ana-pembe);
+    color: var(--beyaz);
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--koyu-pembe);
+    font-size: 16px;
+}
+
+.qty-btns { display: flex; gap: 5px; margin-top: 5px; }
+
+.qty-btns button {
+    padding: 2px 6px;
+    border: 1px solid var(--koyu-pembe);
+    background: none;
+    color: var(--koyu-pembe);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- 7. WhatsApp ve Sabit Öğeler --- */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: var(--beyaz);
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    z-index: 3000;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.05);
+    background: #1ebe5d;
+}
+
+.cart-total {
+    margin-top: 15px;
+    font-size: 16px;
+    color: var(--koyu-pembe);
+    text-align: right;
+    font-weight: bold;
+}
+
+/* --- 8. Mobil Uyumluluk --- */
+@media (max-width: 992px) {
+    .mobile-menu-btn { display: block; }
+}

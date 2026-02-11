@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patik Woman | Mağaza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Patik <span>Woman</span></div>
+
+    <ul class="nav-links">
+        <li><a href="#">Anasayfa</a></li>
+        <li><a href="#urunler">Ürünler</a></li>
+    </ul>
+
+    <div class="cart-icon" id="cart-btn">
+        🛒 <span id="cart-count">0</span>
+    </div>
+</nav>
+
+<!-- SEPET -->
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h3>Sepetim</h3>
+        <span id="close-cart">✕</span>
+    </div>
+
+    <div class="cart-items" id="cart-items-list">
+        <p class="empty-msg">Sepetiniz boş.</p>
+    </div>
+
+    <div id="cart-footer" style="display: none; padding: 15px; border-top: 1px solid #eee;">
+       <div class="cart-total">
+    <p>Ürünler: <span id="subtotal">0</span> TL</p>
+    <p>Kargo: <span id="shipping">100</span> TL</p>
+    <hr>
+    <strong>Toplam: <span id="total-amount">0</span> TL</strong>
+</div>
+
+        <button id="go-to-checkout" class="checkout-btn" style="margin-top: 10px; width: 100%;">
+            Siparişi Tamamla
+        </button>
+    </div>
+</div>
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>Zarafet İlmek İlmek İşlendi</h1>
+        <a href="#urunler" class="btn">Alışverişe Başla</a>
+    </div>
+</header>
+
+<!-- ÜRÜNLER -->
+<section id="urunler" class="products">
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="images/grip.jpeg" alt="Gül Kurusu Patik" class="product-img">
+            <h3 class="product-title">Çizgi Detaylı Gri Patik</h3>
+            <p class="price">250 TL</p>
+            <button class="add-to-cart-btn">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/beyazp.jpeg" alt="Papatya Lif" class="product-img">
+            <h3 class="product-title">Yelpaze Modeli Krem Patik</h3>
+            <p class="price">300 TL</p>
+            <button class="add-to-cart-btn">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/kahverengip.jpeg" alt="Papatya Lif" class="product-img">
+            <h3 class="product-title">Püsküllü Kiremit Babet Patik</h3>
+            <p class="price">250 TL</p>
+            <button class="add-to-cart-btn">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/yeşilp.jpeg" alt="Papatya Lif" class="product-img">
+            <h3 class="product-title">Mokasen Yeşil Patik</h3>
+            <p class="price">250 TL</p>
+            <button class="add-to-cart-btn">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/kapalıyeşilp.jpeg" alt="Papatya Lif" class="product-img">
+            <h3 class="product-title">Püsküllü Yeşil Babet Patik</h3>
+            <p class="price">250 TL</p>
+            <button class="add-to-cart-btn">Sepete Ekle</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/905436950350" class="whatsapp-btn" target="_blank">
+    💬 WhatsApp Yardım
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>

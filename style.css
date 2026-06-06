@@ -1,4 +1,4 @@
-/* --- 1. Genel Değişkenler ve Reset --- */
+
 * {
     margin: 0;
     padding: 0;
@@ -19,7 +19,7 @@ body {
     overflow-x: hidden;
 }
 
-/* --- 2. Navigasyon --- */
+/* Navigasyon */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -56,7 +56,7 @@ body {
 
 .nav-links a:hover { color: var(--ana-pembe); }
 
-/* --- 3. Sepet İkonu ve Panel --- */
+/* Sepet İkonu ve Panel */
 .cart-icon {
     font-size: 24px;
     cursor: pointer;
@@ -115,7 +115,7 @@ body {
     padding-bottom: 5px;
 }
 
-/* --- 4. Kahraman (Hero) Bölümü --- */
+/* Kahraman Bölümü */
 .hero {
     height: 60vh;
     background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), 
@@ -128,7 +128,7 @@ body {
     text-align: center;
 }
 
-/* --- 5. Ürün Kartları ve Grid --- */
+/* Ürün Kartları ve Grid */
 .products { padding: 50px 8%; }
 
 .section-title {
@@ -169,7 +169,7 @@ body {
     margin: 10px 0;
 }
 
-/* --- 6. Butonlar --- */
+/*Butonlar*/
 .btn, .checkout-btn {
     display: inline-block;
     padding: 12px 30px;
@@ -218,7 +218,7 @@ body {
     cursor: pointer;
 }
 
-/* --- 7. WhatsApp ve Sabit Öğeler --- */
+/* WhatsApp */
 .whatsapp-btn {
     position: fixed;
     bottom: 20px;
@@ -247,7 +247,7 @@ body {
     font-weight: bold;
 }
 
-/* --- 8. Mobil Uyumluluk --- */
+/*  Mobil Uyumluluk kodu */
 @media (max-width: 992px) {
     .mobile-menu-btn { display: block; }
 }

@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "patik-woman"
-  }
+    "default": "e-patik-satis"
+  },
+  "targets": {},
+  "etags": {}
 }

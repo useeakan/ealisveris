@@ -1,5 +1,5 @@
-// 1. Sabitler ve Elemanlar
-const SHIPPING_FEE = 69; // Kargo ücreti (TL)
+// Sabitler ve Elemanlar
+const SHIPPING_FEE = 69; // Kargo ücreti
 
 const cartBtn = document.getElementById("cart-btn");
 const cartSidebar = document.getElementById("cart-sidebar");
@@ -7,14 +7,14 @@ const closeCart = document.getElementById("close-cart");
 const cartCount = document.getElementById("cart-count");
 const cartItemsList = document.getElementById("cart-items-list");
 
-// 2. Sepeti Yükle
+// Sepeti Yükle
 let cart = JSON.parse(localStorage.getItem("patikCart")) || [];
 
-// 3. Sepet Aç / Kapat
+// Sepet Aç / Kapat
 cartBtn.addEventListener("click", () => cartSidebar.classList.add("open"));
 closeCart.addEventListener("click", () => cartSidebar.classList.remove("open"));
 
-// 4. Ürün Ekleme
+// Ürün Ekleme
 document.querySelectorAll(".add-to-cart-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         const card = btn.closest(".product-card");
@@ -32,7 +32,7 @@ document.querySelectorAll(".add-to-cart-btn").forEach(btn => {
     });
 });
 
-// 5. Sepeti Güncelle
+// Sepeti Güncelle
 function updateCart() {
     cartItemsList.innerHTML = "";
     let subtotal = 0;
@@ -91,7 +91,7 @@ function updateCart() {
     localStorage.setItem("patikCart", JSON.stringify(cart));
 }
 
-// 6. Miktar Değiştir / Sil
+// Miktar Değiştir / Sil
 window.changeQty = (index, delta) => {
     if (cart[index].quantity + delta > 0) {
         cart[index].quantity += delta;
@@ -106,5 +106,4 @@ window.removeItem = (index) => {
     updateCart();
 };
 
-// 7. İlk Yükleme
 updateCart();

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sipariş Formu | Patik Woman</title>
+    <title>Sipariş Formu | E-Alışveriş</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -52,7 +52,7 @@
 <body>
 
 <nav class="navbar">
-    <div class="logo">Patik <span>Woman</span></div>
+    <div class="logo">E-Patik</div>
     <a href="index.html" style="text-decoration:none;">← Geri Dön</a>
 </nav>
 
@@ -139,7 +139,7 @@ const address = document.getElementById("cust-address").value;
 
     const payment = document.getElementById("pay-method").value;
 
-    let msg = `🌸 *PATİK WOMAN SİPARİŞ* 🌸\n\n`;
+    let msg = `🌸 *E-PATİK SİPARİŞ* 🌸\n\n`;
     msg += `👤 *Ad:* ${name}\n`;
     msg += `📍 *Adres:* ${address}\n`;
     msg += `💳 *Ödeme:* ${payment}\n\n`;
@@ -152,7 +152,7 @@ const address = document.getElementById("cust-address").value;
     msg += `\n🚚 Kargo: ${SHIPPING_FEE} TL`;
     msg += `\n💰 *TOPLAM:* ${finalTotal} TL`;
 
-    const wa = `https://wa.me/905436950350?text=${encodeURIComponent(msg)}`;
+    const wa = `https://wa.me/905058282054?text=${encodeURIComponent(msg)}`;
 
     localStorage.removeItem("patikCart");
     window.location.href = wa;
